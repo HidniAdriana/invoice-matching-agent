@@ -6,6 +6,14 @@ An AI agent that reads an invoice email, checks it against purchase orders (POs)
 
 **Built with:** Python, Google Colab, Gemini API (`gemini-3.5-flash-lite`), pandas
 
+## The problem
+
+Before a company pays an invoice, someone needs to check that the order exists, the amount and supplier match, and it hasn't already been submitted.
+
+**Without an agent**, a person opens every invoice and checks it by hand, including the ones with nothing wrong. Fixed-rule code can compare neat data, but it struggles when each supplier writes their email differently.
+
+**With this agent**, clean invoices are approved, and people only see the exceptions, with the reason already written down.
+
 ## How it works
 
 Think of the AI as a new employee, the tools as its calculator and filing cabinet, and the rules as the company policy.
@@ -72,6 +80,45 @@ The score alone would have hidden that mistake. It only showed up when reviewing
 - With neat data and rules this clear, plain code could do the whole job. AI becomes useful when invoices arrive as messy text and the next step depends on what it finds.
 - The agent only logs decisions. It doesn't make payments or contact suppliers.
 
+## What I delivered
+
+- A working agent with four tools and a decision log
+- Five business rules, each with a reason
+- A test set of 10 invoices with an answer key
+- Two test runs, with one mistake found, fixed and re-tested
+
+**Potential value:** less time spent checking clean invoices, and a recorded reason for every decision. This hasn't been used in a company, so I haven't measured any time or cost savings.
+
+## My role
+
+- I chose the decision rules. For example, I tightened the amount limit from 5% to 2%, because in payments the difference is real money.
+- I decided that FLAG wins over HUMAN, so a manager doesn't spend time on an invoice that already has a known problem.
+- I wrote the answer key, ran the tests and reviewed the results.
+
+**AI assistance:** I built this with step-by-step guidance and code from Claude.
+
+## What I learned
+
+**Building an agent follows a similar path to an end-to-end BI project:**
+
+| BI project | This project |
+|---|---|
+| Understand the business need | Decide when an invoice is safe to approve |
+| Understand the available data | Invoices, POs and past decisions |
+| Transform the data | Write the rules and build the tools |
+| Build and run the report | Run the agent |
+| Validate the results | Compare with the answer key and read each step |
+| Improve after launch | Fix the missing PO mistake and test again |
+
+- **Always review the AI's results.** A correct answer can hide a wrong step.
+- **It's related to RPA, but not the same.** RPA follows steps that a person fixed in advance. Here, the AI chooses the next step within limits I set.
+
+## What I'd do next
+
+- Test with more invoices, including new ones the agent hasn't seen, and messier formats such as PDFs.
+- Keep the POs and decision log in a database instead of the notebook's memory.
+- Use a paid, company-approved AI service for real invoices, for higher usage limits and better data privacy.
+
 ## Run it yourself
 
 1. Open `Invoice_Matching_AI_Agent.ipynb` in Google Colab.
@@ -80,6 +127,3 @@ The score alone would have hidden that mistake. It only showed up when reviewing
 4. Click **Runtime > Run all**.
 
 Use invented data only. Google may use content sent on the free tier to improve its products.
-
-## AI assistance
-I built this with step-by-step guidance and code from Claude. I chose the decision rules, wrote the answer key, ran the tests and reviewed the results.
